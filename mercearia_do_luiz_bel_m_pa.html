@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercearia do Luiz | Pedreira — Belém - PA</title>
+  <meta name="description" content="Mercearia do Luiz — Mercearia & Secos, Padaria & Café, Bebidas, Frios e Limpeza no bairro da Pedreira, Belém - PA." />
+
+  <!-- Google Fonts: Fraunces & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: {
+              DEFAULT: '#FAF7F2',
+              card: '#FFFFFF',
+              border: '#EAE2D6',
+              soft: '#F2ECE1',
+            },
+            terra: {
+              DEFAULT: '#9A3412',
+              dark: '#7C2D12',
+              soft: 'rgba(154, 52, 18, 0.10)',
+            },
+            olive: {
+              DEFAULT: '#1F4E3D',
+              deep: '#16382C',
+              muted: '#57534E',
+              soft: 'rgba(31, 78, 61, 0.10)',
+            },
+            harvest: {
+              DEFAULT: '#CA8A04',
+              dark: '#A16207',
+              soft: 'rgba(202, 138, 4, 0.14)',
+            }
+          },
+          fontFamily: {
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 20px 45px -20px rgba(31, 78, 61, 0.14)',
+            oliveGlow: '0 26px 56px -18px rgba(31, 78, 61, 0.35)',
+            terraGlow: '0 14px 28px -10px rgba(154, 52, 18, 0.38)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #1F4E3D;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    .hero-bg {
+      background-color: #FAF7F2;
+      background-image:
+        radial-gradient(circle at 86% 18%, rgba(202, 138, 4, 0.11) 0%, transparent 44%),
+        radial-gradient(circle at 12% 82%, rgba(154, 52, 18, 0.08) 0%, transparent 42%);
+    }
+
+    .card-hover {
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(154, 52, 18, 0.50);
+      box-shadow: 0 24px 44px -20px rgba(31, 78, 61, 0.16);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terra selection:text-white">
+
+  <!-- ==================== 1. HEADER FIXO COM GLASSMORPHISM ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-parchment/85 backdrop-blur-md border-b border-parchment-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+
+      <!-- Emblema Exclusivo ML em SVG (cesta minimalista + folha de trigo) -->
+      <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-11 h-11 rounded-2xl bg-olive flex items-center justify-center border border-harvest/50 shadow-sm group-hover:scale-105 transition-transform duration-300">
+          <svg class="w-8 h-8" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <path d="M22 6C25.5 6 28 8.5 28 11.5C24.5 11.5 22 9.5 22 6Z" fill="#CA8A04" />
+            <path d="M22 6C18.5 6 16 8.5 16 11.5C19.5 11.5 22 9.5 22 6Z" fill="#EAB308" opacity="0.85" />
+            <path d="M11 16H33L30.2 31.5C29.9 33 28.6 34 27 34H17C15.4 34 14.1 33 13.8 31.5L11 16Z" stroke="#FAF7F2" stroke-width="1.8" stroke-linejoin="round" />
+            <text x="22" y="28.5" text-anchor="middle" fill="#FAF7F2" font-family="Fraunces, Georgia, serif" font-weight="800" font-size="11.5" letter-spacing="0.4">ML</text>
+          </svg>
+        </div>
+        <div>
+          <span class="block font-display text-xl sm:text-2xl font-bold tracking-tight text-olive leading-none">
+            Mercearia do Luiz
+          </span>
+          <span class="block text-[10px] tracking-[0.2em] text-olive-muted uppercase mt-0.5 font-semibold">
+            Pedreira • Belém - PA
+          </span>
+        </div>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-olive-muted">
+        <a href="#produtos" class="hover:text-terra transition-colors">Produtos</a>
+        <a href="#diferenciais" class="hover:text-terra transition-colors">Diferenciais</a>
+        <a href="#localizacao" class="hover:text-terra transition-colors">Localização</a>
+      </nav>
+
+      <!-- CTA + Menu Mobile -->
+      <div class="flex items-center gap-3">
+        <button onclick="openOrderModal('Cesta Básica Familiar')" class="hidden sm:inline-flex items-center gap-2 bg-terra hover:bg-terra-dark text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full transition shadow-terraGlow cursor-pointer">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+          Fazer Pedido
+        </button>
+        <button id="mobileMenuBtn" aria-label="Abrir menu" class="md:hidden p-2.5 rounded-xl border border-parchment-border bg-white text-olive hover:border-terra transition cursor-pointer">
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-parchment-border px-6 py-5 space-y-2 text-sm shadow-soft">
+      <a href="#produtos" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-semibold text-olive hover:bg-terra-soft hover:text-terra transition">Produtos</a>
+      <a href="#diferenciais" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-semibold text-olive hover:bg-terra-soft hover:text-terra transition">Diferenciais</a>
+      <a href="#localizacao" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-semibold text-olive hover:bg-terra-soft hover:text-terra transition">Localização</a>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="js-wa-direct mt-2 block text-center py-3 px-4 rounded-full bg-terra text-white font-semibold">
+        WhatsApp (91) 99123-4567
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="inicio" class="hero-bg pt-32 pb-20 lg:pt-40 lg:pb-28 border-b border-parchment-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Coluna Principal -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-parchment-border text-terra text-xs font-bold tracking-[0.14em] uppercase shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-harvest"></span>
+            Sua Mercearia de Confiança • Pedreira
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.7rem] font-extrabold leading-[1.08] tracking-tight text-olive">
+            O essencial da sua mesa, <span class="text-terra">perto de você</span> todos os dias.
+          </h1>
+
+          <p class="text-olive-muted text-base sm:text-lg max-w-xl leading-relaxed">
+            Mercearia completa, padaria e café, bebidas geladas, frios e limpeza com preço justo e atendimento de vizinhança na <strong class="text-olive font-semibold">Mercearia do Luiz</strong>.
+          </p>
+
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <a href="#produtos" class="bg-olive hover:bg-olive-deep text-white font-semibold px-7 py-4 rounded-full transition shadow-oliveGlow">
+              Ver Produtos
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="js-wa-direct px-7 py-4 rounded-full border border-terra/40 bg-white hover:border-terra text-olive font-semibold transition flex items-center gap-2.5 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-terra"></span>
+              Pedir pelo WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Card Institucional Limpo (Apenas Endereço, CNPJ e WhatsApp) -->
+        <div class="lg:col-span-5">
+          <div class="bg-olive text-parchment rounded-[2rem] p-7 sm:p-9 shadow-oliveGlow relative overflow-hidden">
+            <div class="absolute -top-20 -right-16 w-52 h-52 bg-harvest/25 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-16 -left-16 w-44 h-44 bg-terra/30 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col items-center text-center border border-white/15 rounded-2xl p-6 sm:p-7 bg-white/5">
+              <div class="w-16 h-16 rounded-2xl bg-olive-deep border border-harvest/50 flex items-center justify-center mb-4">
+                <svg class="w-11 h-11" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+                  <path d="M22 6C25.5 6 28 8.5 28 11.5C24.5 11.5 22 9.5 22 6Z" fill="#CA8A04" />
+                  <path d="M22 6C18.5 6 16 8.5 16 11.5C19.5 11.5 22 9.5 22 6Z" fill="#EAB308" opacity="0.85" />
+                  <path d="M11 16H33L30.2 31.5C29.9 33 28.6 34 27 34H17C15.4 34 14.1 33 13.8 31.5L11 16Z" stroke="#FAF7F2" stroke-width="1.8" stroke-linejoin="round" />
+                  <text x="22" y="28.5" text-anchor="middle" fill="#FAF7F2" font-family="Fraunces, Georgia, serif" font-weight="800" font-size="11.5" letter-spacing="0.4">ML</text>
+                </svg>
+              </div>
+
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">Mercearia do Luiz</h2>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-amber-300 mt-1">Pedreira • Belém - PA</p>
+
+              <div class="w-full h-px bg-white/15 my-5"></div>
+
+              <div class="w-full space-y-3 text-left text-sm">
+                <div class="flex justify-between gap-3">
+                  <span class="text-parchment/70 shrink-0">Endereço</span>
+                  <span class="text-white font-semibold text-right text-xs leading-snug">Rua Nova, 471 — Pedreira<br />Belém - PA, CEP 66083-441</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-parchment/70">WhatsApp</span>
+                  <span class="text-amber-300 font-bold">(91) 99123-4567</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-parchment/70">CNPJ</span>
+                  <span class="text-white font-mono text-xs sm:text-sm font-semibold">23.467.873/0001-04</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative z-10 mt-4 flex items-center justify-end px-1">
+              <button onclick="openOrderModal('Cesta Básica Familiar')" class="text-xs text-amber-300 hover:text-white font-semibold transition cursor-pointer">
+                Fazer pedido agora &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. POR QUE COMPRAR NO LUIZ? (4 PILARES) ==================== -->
+  <section id="diferenciais" class="py-20 lg:py-24 bg-white border-b border-parchment-border scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-terra">Nosso Compromisso</span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-olive mt-2">
+          Por que comprar no Luiz?
+        </h2>
+        <p class="text-olive-muted text-sm sm:text-base mt-3 leading-relaxed">
+          Tradição de mercearia de bairro com prateleiras sempre abastecidas para facilitar sua rotina.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="reveal p-6 rounded-2xl bg-parchment border border-parchment-border card-hover">
+          <div class="w-11 h-11 rounded-xl bg-olive-soft text-olive flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c4.5 2 7 6.5 7 11a7 7 0 11-14 0c0-4.5 2.5-9 7-11z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-olive">Frescor Diário</h3>
+          <p class="text-sm text-olive-muted mt-2 leading-relaxed">
+            Pães, frios, laticínios e hortifrúti repostos todos os dias para a mesa da sua família.
+          </p>
+        </div>
+
+        <div class="reveal p-6 rounded-2xl bg-parchment border border-parchment-border card-hover">
+          <div class="w-11 h-11 rounded-xl bg-harvest-soft text-harvest-dark flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5a2 2 0 011.414.586l7 7a2 2 0 010 2.828l-5 5a2 2 0 01-2.828 0l-7-7A2 2 0 014 10V5a2 2 0 012-2z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-olive">Preço Justo</h3>
+          <p class="text-sm text-olive-muted mt-2 leading-relaxed">
+            Condições honestas nas compras do dia a dia e nos kits econômicos da semana.
+          </p>
+        </div>
+
+        <div class="reveal p-6 rounded-2xl bg-parchment border border-parchment-border card-hover">
+          <div class="w-11 h-11 rounded-xl bg-terra-soft text-terra flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-olive">Variedade do Bairro</h3>
+          <p class="text-sm text-olive-muted mt-2 leading-relaxed">
+            Tudo em um só lugar: mercearia, café, bebidas, temperos e produtos de limpeza.
+          </p>
+        </div>
+
+        <div class="reveal p-6 rounded-2xl bg-parchment border border-parchment-border card-hover">
+          <div class="w-11 h-11 rounded-xl bg-olive-soft text-olive flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-olive">Atendimento Próximo</h3>
+          <p class="text-sm text-olive-muted mt-2 leading-relaxed">
+            Atenção de quem conhece a Pedreira, com praticidade tanto no balcão quanto pelo WhatsApp.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. CATÁLOGO FILTRÁVEL EM TEMPO REAL ==================== -->
+  <section id="produtos" class="py-20 lg:py-24 border-b border-parchment-border bg-parchment-soft/75 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-terra">Prateleiras Selecionadas</span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-olive mt-2">
+          Nossos Produtos
+        </h2>
+        <p class="text-olive-muted text-sm sm:text-base mt-3">
+          Filtre por categoria e clique em qualquer item para gerar seu protocolo <span class="font-mono font-semibold text-olive">ML-XXXX</span> e enviar pelo WhatsApp.
+        </p>
+
+        <!-- Abas de Filtro -->
+        <div class="mt-7 inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-white border border-parchment-border shadow-sm">
+          <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-olive text-white transition cursor-pointer">
+            Todos
+          </button>
+          <button data-filter="mercearia" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-olive-muted hover:text-terra transition cursor-pointer">
+            Mercearia &amp; Secos
+          </button>
+          <button data-filter="padaria" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-olive-muted hover:text-terra transition cursor-pointer">
+            Padaria &amp; Café
+          </button>
+          <button data-filter="bebidas" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-olive-muted hover:text-terra transition cursor-pointer">
+            Bebidas
+          </button>
+          <button data-filter="frios" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-olive-muted hover:text-terra transition cursor-pointer">
+            Frios &amp; Limpeza
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid de 8 Produtos -->
+      <div id="catalogGrid" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Card 1 -->
+        <article data-category="mercearia" onclick="openOrderModal('Cesta Básica Familiar')" class="catalog-card reveal bg-white border border-terra/45 rounded-2xl p-6 flex flex-col justify-between card-hover relative shadow-sm cursor-pointer">
+          <span class="absolute -top-3 right-4 bg-terra text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+            Mais Pedida
+          </span>
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-terra font-bold">Mercearia &amp; Secos</span>
+            <h3 class="font-display text-xl font-bold text-olive mt-2">Cesta Básica Familiar</h3>
+            <p class="text-sm text-olive-muted mt-2 leading-relaxed">
+              Itens essenciais de qualidade reunidos com economia para abastecer a despensa do mês.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-parchment-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-terra-soft text-terra font-bold text-xs">
+              Fazer Pedido &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article data-category="mercearia" onclick="openOrderModal('Arroz & Feijão Selecionados')" class="catalog-card reveal bg-white border border-parchment-border rounded-2xl p-6 flex flex-col justify-between card-hover shadow-sm cursor-pointer">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-terra font-bold">Mercearia &amp; Secos</span>
+            <h3 class="font-display text-xl font-bold text-olive mt-2">Arroz &amp; Feijão Selecionados</h3>
+            <p class="text-sm text-olive-muted mt-2 leading-relaxed">
+              Grãos soltinhos e saborosos com excelente rendimento para o almoço de todo dia.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-parchment-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-parchment hover:bg-terra-soft text-olive font-bold text-xs transition">
+              Fazer Pedido &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article data-category="padaria" onclick="openOrderModal('Kit Café da Manhã')" class="catalog-card reveal bg-white border border-harvest/50 rounded-2xl p-6 flex flex-col justify-between card-hover relative shadow-sm cursor-pointer">
+          <span class="absolute -top-3 right-4 bg-harvest text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+            Destaque
+          </span>
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-harvest-dark font-bold">Padaria &amp; Café</span>
+            <h3 class="font-display text-xl font-bold text-olive mt-2">Kit Café da Manhã</h3>
+            <p class="text-sm text-olive-muted mt-2 leading-relaxed">
+              Café torrado, açúcar, leite, pães frescos e biscoitos para começar o dia bem.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-parchment-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-harvest-soft text-harvest-dark font-bold text-xs">
+              Fazer Pedido &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article data-category="frios" onclick="openOrderModal('Leite & Derivados Frescos')" class="catalog-card reveal bg-white border border-parchment-border rounded-2xl p-6 flex flex-col justify-between card-hover shadow-sm cursor-pointer">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-terra font-bold">Frios &amp; Limpeza</span>
+            <h3 class="font-display text-xl font-bold text-olive mt-2">Leite &amp; Derivados Frescos</h3>
+            <p class="text-sm text-olive-muted mt-2 leading-relaxed">
+              Leite, manteiga, queijos, requeijão e iogurtes sempre bem conservados e fresquinhos.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-parchment-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-parchment hover:bg-terra-soft text-olive font-bold text-xs transition">
+              Fazer Pedido &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article data-category="bebidas" onclick="openOrderModal('Bebidas Geladas')" class="catalog-card reveal bg-white border border-parchment-border rounded-2xl p-6 flex flex-col justify-between card-hover shadow-sm cursor-pointer">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-terra font-bold">Bebidas</span>
+            <h3 class="font-display text-xl font-bold text-olive mt-2">Bebidas Geladas</h3>
+            <p class="text-sm text-olive-muted mt-2 leading-relaxed">
+              Água mineral, refrigerantes, sucos e energéticos prontos para refrescar sua casa.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-parchment-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-parchment hover:bg-terra-soft text-olive font-bold text-xs transition">
+              Fazer Pedido &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article data-category="mercearia" onclick="openOrderModal('Temperos & Massas')" class="catalog-card reveal bg-white border border-parchment-border rounded-2xl p-6 flex flex-col justify-between card-hover shadow-sm cursor-pointer">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-terra font-bold">Mercearia &amp; Secos</span>
+            <h3 class="font-display text-xl font-bold text-olive mt-2">Temperos &amp; Massas</h3>
+            <p class="text-sm text-olive-muted mt-2 leading-relaxed">
+              Macarrões, molhos, azeite, óleos e temperos selecionados para dar mais sabor às receitas.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-parchment-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-parchment hover:bg-terra-soft text-olive font-bold text-xs transition">
+              Fazer Pedido &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 7 -->
+        <article data-category="frios" onclick="openOrderModal('Kit Limpeza da Casa')" class="catalog-card reveal bg-white border border-parchment-border rounded-2xl p-6 flex flex-col justify-between card-hover shadow-sm cursor-pointer">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-terra font-bold">Frios &amp; Limpeza</span>
+            <h3 class="font-display text-xl font-bold text-olive mt-2">Kit Limpeza da Casa</h3>
+            <p class="text-sm text-olive-muted mt-2 leading-relaxed">
+              Detergente, sabão em pó, desinfetante perfumado, água sanitária e esponjas.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-parchment-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-parchment hover:bg-terra-soft text-olive font-bold text-xs transition">
+              Fazer Pedido &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 8 -->
+        <article data-category="padaria" onclick="openOrderModal('Frutas & Verduras do Dia')" class="catalog-card reveal bg-white border border-parchment-border rounded-2xl p-6 flex flex-col justify-between card-hover shadow-sm cursor-pointer">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-terra font-bold">Padaria &amp; Café</span>
+            <h3 class="font-display text-xl font-bold text-olive mt-2">Frutas &amp; Verduras do Dia</h3>
+            <p class="text-sm text-olive-muted mt-2 leading-relaxed">
+              Seleção fresca de frutas da estação, legumes e temperos verdes para o dia a dia.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-parchment-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-parchment hover:bg-terra-soft text-olive font-bold text-xs transition">
+              Fazer Pedido &rarr;
+            </span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. LOCALIZAÇÃO E CONTATO ==================== -->
+  <section id="localizacao" class="py-20 lg:py-24 bg-white border-b border-parchment-border scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+
+        <div class="lg:col-span-6 space-y-5 reveal">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-terra">Localização &amp; Contato</span>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-olive leading-tight">
+            Visite a Mercearia do Luiz
+          </h2>
+          <p class="text-olive-muted text-sm sm:text-base leading-relaxed">
+            Envie seu pedido pelo WhatsApp para retirar com agilidade ou trace sua rota diretamente no Google Maps.
+          </p>
+
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a id="mapsLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-olive hover:bg-olive-deep text-white font-semibold px-6 py-3.5 rounded-full transition shadow-soft">
+              <span>Ver no Google Maps</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5v14h14v-7" />
+              </svg>
+            </a>
+            <button onclick="openOrderModal('Cesta Básica Familiar')" class="px-6 py-3.5 rounded-full border border-terra bg-terra-soft hover:bg-terra text-terra hover:text-white font-semibold transition cursor-pointer">
+              Fazer Pedido
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 grid sm:grid-cols-3 gap-4 reveal">
+          <div class="p-6 rounded-2xl bg-parchment border border-parchment-border">
+            <p class="text-xs uppercase tracking-wider text-terra font-bold">Endereço</p>
+            <p class="font-display text-base font-bold text-olive mt-1.5 leading-snug">Rua Nova, 471 — Pedreira</p>
+            <p class="text-xs text-olive-muted mt-1">Belém - PA, CEP 66083-441</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-parchment border border-parchment-border">
+            <p class="text-xs uppercase tracking-wider text-terra font-bold">WhatsApp</p>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="js-wa-direct font-display text-lg font-bold text-terra hover:underline mt-1.5 block">
+              (91) 99123-4567
+            </a>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-parchment border border-parchment-border">
+            <p class="text-xs uppercase tracking-wider text-terra font-bold">CNPJ</p>
+            <p class="font-mono text-xs sm:text-sm font-bold text-olive mt-2">23.467.873/0001-04</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. RODAPÉ CORPORATIVO LIMPO ==================== -->
+  <footer class="bg-olive text-parchment/80 py-10 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-6 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-olive-deep border border-harvest/50 flex items-center justify-center">
+            <svg class="w-7 h-7" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <path d="M22 6C25.5 6 28 8.5 28 11.5C24.5 11.5 22 9.5 22 6Z" fill="#CA8A04" />
+              <path d="M22 6C18.5 6 16 8.5 16 11.5C19.5 11.5 22 9.5 22 6Z" fill="#EAB308" opacity="0.85" />
+              <path d="M11 16H33L30.2 31.5C29.9 33 28.6 34 27 34H17C15.4 34 14.1 33 13.8 31.5L11 16Z" stroke="#FAF7F2" stroke-width="1.8" stroke-linejoin="round" />
+              <text x="22" y="28.5" text-anchor="middle" fill="#FAF7F2" font-family="Fraunces, Georgia, serif" font-weight="800" font-size="11.5" letter-spacing="0.4">ML</text>
+            </svg>
+          </div>
+          <span class="font-display text-lg font-bold text-white tracking-tight">Mercearia do Luiz</span>
+        </div>
+        <div class="flex flex-wrap gap-6 font-semibold text-white">
+          <a href="#produtos" class="hover:text-amber-300 transition">Produtos</a>
+          <a href="#diferenciais" class="hover:text-amber-300 transition">Diferenciais</a>
+          <a href="#localizacao" class="hover:text-amber-300 transition">Localização</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between gap-3">
+        <p class="text-parchment/90">
+          <strong class="text-white">Eufrasio e Sampaio Comércio Varejista LTDA</strong> • CNPJ: 23.467.873/0001-04 • Rua Nova, 471 — Pedreira, Belém - PA, CEP 66083-441 • WhatsApp: (91) 99123-4567
+        </p>
+        <p class="text-parchment/65">
+          &copy; <span id="currentYear"></span> Mercearia do Luiz. Todos os direitos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 7. MODAL INTERATIVO DE PEDIDO ==================== -->
+  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-olive/70 backdrop-blur-sm p-4">
+    <div class="bg-white border border-parchment-border rounded-3xl max-w-md w-full p-6 sm:p-7 relative shadow-2xl max-h-[92vh] overflow-y-auto">
+      <button onclick="closeOrderModal()" aria-label="Fechar modal" class="absolute top-4 right-4 text-olive-muted hover:text-olive p-1.5 rounded-xl hover:bg-parchment transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span class="text-[11px] uppercase tracking-[0.2em] text-terra font-bold">Pedido Rápido</span>
+      <h3 class="font-display text-2xl font-bold text-olive mt-1">Mercearia do Luiz</h3>
+      <p class="text-xs text-olive-muted mt-1 mb-5">Gere seu protocolo <span class="font-mono font-semibold text-olive">ML-XXXX</span> e envie pelo WhatsApp.</p>
+
+      <form id="modalOrderForm" class="space-y-3.5" novalidate>
+        <div>
+          <label for="modalItem" class="block text-xs uppercase tracking-wider text-olive-muted font-bold mb-1">Produto ou Kit *</label>
+          <select id="modalItem" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-parchment-border text-olive text-sm focus:outline-none focus:border-terra">
+            <option value="Cesta Básica Familiar">Cesta Básica Familiar</option>
+            <option value="Arroz & Feijão Selecionados">Arroz &amp; Feijão Selecionados</option>
+            <option value="Kit Café da Manhã">Kit Café da Manhã</option>
+            <option value="Leite & Derivados Frescos">Leite &amp; Derivados Frescos</option>
+            <option value="Bebidas Geladas">Bebidas Geladas</option>
+            <option value="Temperos & Massas">Temperos &amp; Massas</option>
+            <option value="Kit Limpeza da Casa">Kit Limpeza da Casa</option>
+            <option value="Frutas & Verduras do Dia">Frutas &amp; Verduras do Dia</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div class="col-span-1">
+            <label for="modalQty" class="block text-xs uppercase tracking-wider text-olive-muted font-bold mb-1">Qtd. *</label>
+            <input type="number" id="modalQty" min="1" value="1" class="w-full px-3 py-2.5 rounded-xl bg-parchment border border-parchment-border text-olive text-sm focus:outline-none focus:border-terra" />
+          </div>
+          <div class="col-span-2">
+            <label for="modalName" class="block text-xs uppercase tracking-wider text-olive-muted font-bold mb-1">Seu Nome *</label>
+            <input type="text" id="modalName" required placeholder="Nome completo" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-parchment-border text-olive text-sm focus:outline-none focus:border-terra" />
+          </div>
+        </div>
+
+        <div>
+          <label for="modalNotes" class="block text-xs uppercase tracking-wider text-olive-muted font-bold mb-1">Observações (opcional)</label>
+          <textarea id="modalNotes" rows="2" placeholder="Ex: Retirada na loja ou alguma preferência..." class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-parchment-border text-olive text-sm focus:outline-none focus:border-terra"></textarea>
+        </div>
+
+        <div id="modalError" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium"></div>
+
+        <button type="submit" class="w-full bg-terra hover:bg-terra-dark text-white font-semibold py-3 rounded-full transition shadow-terraGlow cursor-pointer">
+          Confirmar e Gerar Protocolo
+        </button>
+      </form>
+
+      <!-- Resultado com Protocolo -->
+      <div id="modalResultBox" class="hidden mt-5 p-4 rounded-2xl bg-parchment border border-terra/35 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-display text-lg font-bold text-olive">Pedido Gerado!</span>
+          <span id="modalProtocolBadge" class="px-2.5 py-0.5 rounded-full bg-olive text-amber-300 font-mono text-xs font-bold"></span>
+        </div>
+        <pre id="modalFormattedSummary" class="whitespace-pre-wrap font-sans text-xs text-olive-muted bg-white p-3 rounded-xl border border-parchment-border leading-relaxed"></pre>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="copySummary('modalFormattedSummary', 'modalCopyFeedback')" class="px-3.5 py-2 rounded-full border border-parchment-border bg-white hover:border-terra text-olive text-xs font-semibold transition cursor-pointer">
+              Copiar Pedido
+            </button>
+            <button type="button" onclick="sendSummaryToWhatsApp('modalFormattedSummary')" class="px-3.5 py-2 rounded-full bg-olive hover:bg-olive-deep text-white text-xs font-semibold transition cursor-pointer">
+              Enviar pelo WhatsApp
+            </button>
+          </div>
+          <span id="modalCopyFeedback" class="text-[11px] text-terra font-bold hidden">Copiado!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPTS INTERATIVOS ==================== -->
+  <script>
+    const WHATSAPP_NUMBER = '5591991234567';
+    const FULL_ADDRESS = 'Rua Nova, 471 — Pedreira, Belém - PA, CEP 66083-441';
+
+    // Configura links diretos do WhatsApp
+    document.querySelectorAll('.js-wa-direct').forEach(el => {
+      el.setAttribute('href', `https://wa.me/${WHATSAPP_NUMBER}`);
+    });
+
+    // Constrói link do Google Maps dinamicamente com encodeURIComponent
+    const mapsLinkBtn = document.getElementById('mapsLinkBtn');
+    if (mapsLinkBtn) {
+      mapsLinkBtn.setAttribute(
+        'href',
+        `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(FULL_ADDRESS)}`
+      );
+    }
+
+    // Ano dinâmico no rodapé
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Menu mobile
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      menuIconOpen.classList.remove('hidden');
+      menuIconClose.classList.add('hidden');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      if (mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.remove('hidden');
+        menuIconOpen.classList.add('hidden');
+        menuIconClose.classList.remove('hidden');
+      } else {
+        closeMobileMenu();
+      }
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // Filtro do catálogo em tempo real
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const catalogCards = document.querySelectorAll('.catalog-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-olive', 'text-white', 'font-semibold');
+          b.classList.add('text-olive-muted', 'font-medium');
+        });
+        btn.classList.add('bg-olive', 'text-white', 'font-semibold');
+        btn.classList.remove('text-olive-muted', 'font-medium');
+
+        const filter = btn.getAttribute('data-filter');
+        catalogCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Modal de Pedido
+    const orderModal = document.getElementById('orderModal');
+    const modalItemSelect = document.getElementById('modalItem');
+
+    function openOrderModal(itemName) {
+      if (itemName && modalItemSelect) {
+        modalItemSelect.value = itemName;
+      }
+      document.getElementById('modalError').classList.add('hidden');
+      document.getElementById('modalResultBox').classList.add('hidden');
+      document.getElementById('modalCopyFeedback').classList.add('hidden');
+      orderModal.classList.remove('hidden');
+      orderModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeOrderModal() {
+      orderModal.classList.add('hidden');
+      orderModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    orderModal.addEventListener('click', (e) => {
+      if (e.target === orderModal) closeOrderModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !orderModal.classList.contains('hidden')) {
+        closeOrderModal();
+      }
+    });
+
+    // Gerador de protocolo ML-XXXX
+    document.getElementById('modalOrderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const item = modalItemSelect.value;
+      const qty = Math.max(1, parseInt(document.getElementById('modalQty').value, 10) || 1);
+      const name = document.getElementById('modalName').value.trim();
+      const notes = document.getElementById('modalNotes').value.trim();
+      const errorBox = document.getElementById('modalError');
+
+      if (name.length < 2) {
+        errorBox.textContent = 'Por favor, informe seu nome para gerar o protocolo.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      errorBox.classList.add('hidden');
+      document.getElementById('modalCopyFeedback').classList.add('hidden');
+
+      const protocol = 'ML-' + Math.floor(1000 + Math.random() * 9000);
+      const summary =
+        `MERCEARIA DO LUIZ — PEDIDO\n` +
+        `Protocolo: ${protocol}\n` +
+        `Cliente: ${name}\n` +
+        `Produto/Kit: ${item}\n` +
+        `Quantidade: ${qty}` +
+        (notes ? `\nObservações: ${notes}` : '');
+
+      document.getElementById('modalProtocolBadge').textContent = protocol;
+      document.getElementById('modalFormattedSummary').textContent = summary;
+      document.getElementById('modalResultBox').classList.remove('hidden');
+    });
+
+    // Copiar pedido (document.execCommand para compatibilidade com iframe)
+    function copySummary(preElementId, feedbackElementId) {
+      const text = document.getElementById(preElementId).textContent;
+      const feedback = document.getElementById(feedbackElementId);
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        feedback.textContent = 'Copiado!';
+        feedback.classList.remove('hidden');
+      } catch (err) {
+        feedback.textContent = 'Selecione o texto para copiar.';
+        feedback.classList.remove('hidden');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Enviar pelo WhatsApp
+    function sendSummaryToWhatsApp(preElementId) {
+      const text = document.getElementById(preElementId).textContent;
+      const encoded = encodeURIComponent(`Olá, Mercearia do Luiz! Segue meu pedido:\n\n${text}`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // Revelação suave ao rolar
+    document.addEventListener('DOMContentLoaded', () => {
+      const reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach(el => el.classList.add('active'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -25px 0px' });
+
+      reveals.forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
